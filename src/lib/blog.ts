@@ -6,11 +6,19 @@ import matter from 'gray-matter'
 
 // ── Types ─────────────────────────────────────────────────────────
 
+/** What was built with a note: the ledger's right-hand column. */
+export interface Built {
+  text: string
+  href?: string
+}
+
 export interface PostMeta {
   title: string
   date: string
   description: string
   tags: string[]
+  /** From the `built:` frontmatter field. Absent = "Not built on yet". */
+  built?: Built
   cover?: string
   slug: string
   category: string       // from subfolder name — used for filtering/display only
@@ -33,6 +41,18 @@ function estimateReadingTime(content: string): number {
   return Math.max(1, Math.ceil(words / 200))
 }
 
+// `built:` is either a string or `{ text, href }`.
+function parseBuilt(value: unknown): Built | undefined {
+  if (typeof value === 'string' && value.trim()) return { text: value.trim() }
+  if (value && typeof value === 'object' && 'text' in value) {
+    const { text, href } = value as { text?: unknown; href?: unknown }
+    if (typeof text === 'string' && text.trim()) {
+      return { text: text.trim(), href: typeof href === 'string' ? href : undefined }
+    }
+  }
+  return undefined
+}
+
 function parsePost(filePath: string, slug: string, category: string): Post {
   const raw = fs.readFileSync(filePath, 'utf-8')
   const { data, content } = matter(raw)
@@ -44,6 +64,7 @@ function parsePost(filePath: string, slug: string, category: string): Post {
       : new Date().toISOString(),
     description: data.description ?? '',
     tags: Array.isArray(data.tags) ? data.tags : [],
+    built: parseBuilt(data.built),
     cover: data.cover,
     slug,
     category,
@@ -148,7 +169,7 @@ export function formatDate(dateString: string): string {
 }
 
 /**
- * Plain ISO date (YYYY-MM-DD) — the "Field Notes" list style.
+ * Plain ISO date (YYYY-MM-DD) — how the ledger and the live line show dates.
  */
 export function formatDateISO(dateString: string): string {
   return dateString.slice(0, 10)
