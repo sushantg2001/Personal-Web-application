@@ -13,7 +13,10 @@ WORKDIR /website
 COPY package.json bun.lock* ./
 RUN bun install --frozen-lockfile
 
-# Copy source and build
+# Copy source and build. The context has no .git, so CI passes the commit in
+# for the homepage live line (src/lib/build-info.ts). Without it the line shows "-".
+ARG BUILD_SHA=""
+ENV BUILD_SHA=$BUILD_SHA
 COPY . .
 RUN bun run build
 
