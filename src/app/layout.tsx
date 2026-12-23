@@ -1,23 +1,16 @@
 import type { Metadata } from "next";
-import { Familjen_Grotesk, Fragment_Mono, Young_Serif } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { siteConfig } from "@/config/site";
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
 import "./globals.css";
 
-const sans = Familjen_Grotesk({
+const sans = Geist({
   subsets: ["latin"],
   variable: "--font-sans",
 });
 
-const serif = Young_Serif({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-serif",
-});
-
-const mono = Fragment_Mono({
-  weight: "400",
+const mono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
 });
@@ -43,11 +36,7 @@ try {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${sans.variable} ${serif.variable} ${mono.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
