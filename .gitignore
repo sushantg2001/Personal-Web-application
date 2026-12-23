@@ -34,3 +34,7 @@ next-env.d.ts
 
 # Development notes: kept on disk, never committed
 docs/
+
+# Local design workspace: the Claude Design export and artifact build
+# folders. The design system itself lives as a private artifact in Claude.
+design-system/

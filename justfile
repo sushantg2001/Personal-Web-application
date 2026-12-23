@@ -67,11 +67,6 @@ content-check:
 content-apply:
     python3 scripts/transform_post.py content/inbox content/blog public/blog/images
 
-# Regenerate the design-system cards
-[group('content')]
-design-cards:
-    bun run scripts/generate-design-cards.ts
-
 # ── Meta ──────────────────────────────────────────────────────────────────────
 
 # First-time setup
