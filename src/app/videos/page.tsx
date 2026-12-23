@@ -1,124 +1,75 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { buttonVariants } from "@/components/ui/button";
+import { Page } from "@/components/site/page";
+import { Section } from "@/components/site/section";
 
 export const metadata: Metadata = {
-  title: "videos",
+  title: "Videos",
   description:
-    "Screen-share walkthroughs of the systems on this site — Claude workflows, self-hosting, and knowledge management.",
+    "Screen-share walkthroughs of the systems on this site: Claude workflows, self-hosting, and knowledge management.",
 };
 
 export default function VideosPage() {
   const videos = siteConfig.videos;
 
   return (
-    <main className="mx-auto max-w-4xl px-6 py-16 md:px-8">
-      <header>
-        <p className="label mb-4">
-          <span className="idx">03/</span> Videos
-        </p>
-        <h1 className="font-serif text-[34px] font-normal leading-tight">
-          Watch the systems run
-          <span className="text-primary">.</span>
-        </h1>
-        <p className="mt-3 max-w-[56ch] text-muted-foreground">
-          The writing on this site explains the systems — the videos will show
-          them running, unedited where it counts.
-        </p>
-      </header>
-
+    <Page
+      title="Videos"
+      intro="The writing on this site explains the systems. The videos will show them running, unedited where it counts."
+    >
       {videos.length === 0 ? (
         <>
-          {/* Coming-soon state: planned topics from the same config the homepage uses */}
-          <section className="py-10">
-            <p className="label mb-6">
-              <span className="idx">a/</span> Planned series
-            </p>
-            <div className="grid gap-4 sm:grid-cols-3">
+          <Section title="Planned series">
+            <ul className="m-0 list-none p-0">
               {siteConfig.focusAreas.map((area) => (
-                <Card key={area.title} className="p-[22px]">
-                  <CardHeader className="p-0">
-                    <CardTitle className="font-serif text-[19px] font-normal">
-                      {area.title}
-                    </CardTitle>
-                    <CardDescription className="leading-relaxed">
-                      {area.description}
-                    </CardDescription>
-                    <div className="pt-3">
-                      <Badge>in production</Badge>
-                    </div>
-                  </CardHeader>
-                </Card>
+                <li key={area.title} className="flex flex-col gap-1 border-t py-4 last:border-b">
+                  <h3 className="text-[19px] font-medium leading-[1.35]">{area.title}</h3>
+                  <p className="text-[15px] leading-[1.55] text-muted-foreground">{area.description}</p>
+                </li>
               ))}
-            </div>
-          </section>
+            </ul>
+          </Section>
 
-          <section className="border-t py-10 pb-24">
-            <p className="max-w-[52ch] text-muted-foreground">
-              First uploads are on the way. Subscribe now and they&apos;ll find you,
-              or check the writing in the meantime — same systems, text-first.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link
-                href={siteConfig.youtube.channelUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={buttonVariants({ variant: "mono" })}
-              >
-                youtube <ArrowUpRight />
-              </Link>
-              <Link href="/blog" className={buttonVariants({ variant: "outline" })}>
-                Read the notes instead
-              </Link>
-            </div>
-          </section>
+          <p className="max-w-statement text-lg leading-[1.7]">
+            First uploads are on the way. Subscribe on{" "}
+            <a href={siteConfig.youtube.channelUrl} className="link" target="_blank" rel="noopener noreferrer">
+              YouTube
+            </a>{" "}
+            and they&apos;ll find you, or read the{" "}
+            <Link href="/blog" className="link">
+              writing
+            </Link>{" "}
+            in the meantime. Same systems, text first.
+          </p>
         </>
       ) : (
-        <section className="py-10 pb-24">
-          <div className="grid gap-6 sm:grid-cols-2">
-            {videos.map((video) => (
-              <Link
-                key={video.id}
-                href={`https://www.youtube.com/watch?v=${video.id}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group"
-              >
-                <Card className="h-full overflow-hidden p-0 transition-colors hover:border-primary">
-                  {/* plain img: next/image optimization is off in static export */}
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
-                    alt={video.title}
-                    className="aspect-video w-full border-b object-cover"
-                    loading="lazy"
-                  />
-                  <CardHeader className="p-[22px]">
-                    <CardTitle className="font-serif text-[19px] font-normal transition-colors group-hover:text-primary">
-                      {video.title}
-                    </CardTitle>
-                    <CardDescription className="leading-relaxed">
-                      {video.description}
-                    </CardDescription>
-                    <div className="flex items-center gap-2 pt-2">
-                      {video.topic && <Badge variant="secondary">{video.topic}</Badge>}
-                      {video.date && (
-                        <span className="font-mono text-[11.5px] text-muted-foreground">
-                          {video.date}
-                        </span>
-                      )}
-                    </div>
-                  </CardHeader>
-                </Card>
-              </Link>
-            ))}
-          </div>
-        </section>
+        <ul className="m-0 list-none p-0">
+          {videos.map((video) => (
+            <li key={video.id} className="flex flex-wrap gap-x-6 gap-y-1.5 border-t py-4 last:border-b">
+              <span className="shrink-0 grow-0 basis-[110px] pt-[3px] font-mono text-[13px] text-muted-foreground">
+                {video.date ?? "-"}
+              </span>
+              <span className="flex min-w-0 shrink grow basis-[340px] flex-col gap-[3px]">
+                <a
+                  href={`https://www.youtube.com/watch?v=${video.id}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[19px] font-medium leading-[1.35] hover:text-primary"
+                >
+                  {video.title}
+                </a>
+                <span className="text-[15px] leading-[1.55] text-muted-foreground">{video.description}</span>
+              </span>
+              {video.topic && (
+                <span className="min-w-0 shrink grow basis-[200px] pt-[3px] font-mono text-[13px] text-muted-foreground">
+                  {video.topic}
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
       )}
-    </main>
+    </Page>
   );
 }

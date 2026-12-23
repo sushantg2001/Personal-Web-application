@@ -5,7 +5,7 @@ import { siteConfig } from "@/config/site";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["", "/blog", "/projects", "/videos", "/now"].map((path) => ({
+  const pages = ["", "/ledger", "/blog", "/about", "/projects", "/videos", "/now"].map((path) => ({
     url: `${siteConfig.url}${path}/`,
     lastModified: new Date(),
   }));
