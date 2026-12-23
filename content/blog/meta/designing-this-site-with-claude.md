@@ -3,6 +3,7 @@ title: "Designing this site with Claude — twice"
 date: "2026-07-06"
 description: "How this website went from a terminal easter egg to a design system, using Claude Code and Claude Design in a loop."
 tags: [claude, design, meta, next.js]
+built: "The first two designs of this site"
 ---
 
 This site has now been designed twice in one week, and the second time cost an evening. That sentence is the whole pitch for the workflow, so let me unpack it.

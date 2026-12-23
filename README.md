@@ -7,7 +7,6 @@ nginx in a container. The blog posts are plain markdown in this repo.
 src/            the app
 content/        blog posts, by category folder
 public/         static assets
-design-system/  reference mockups, not shipped
 Dockerfile      how it becomes an image
 scripts/        publishing and content tooling
 justfile        the front door

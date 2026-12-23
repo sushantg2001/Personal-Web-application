@@ -3,6 +3,7 @@ title: "Running Claude Code in a real project"
 date: "2026-06-14"
 description: "What agentic coding actually feels like after months of daily use — worktrees, verification, and where the human stays in the loop."
 tags: [claude, claude-code, workflow]
+built: "This site and my self-hosted infrastructure"
 ---
 
 There's a version of "AI coding" that lives in demos: a prompt goes in, an app falls out, everyone claps. Then there's the version where an agent works inside a real repository with real history, real CI, and real consequences. I've been doing the second kind daily — on this site, on my self-hosted infrastructure, on scripts that touch things I care about — and the texture of it is different enough to be worth writing down.

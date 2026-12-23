@@ -3,6 +3,7 @@ title: "A vault that compounds"
 date: "2026-04-20"
 description: "Structuring Obsidian so notes get more useful the longer you keep them — pillars, projects, and a cadence that actually runs."
 tags: [obsidian, pkm, claude]
+built: "My Obsidian vault, rebuilt around pillars and projects"
 ---
 
 Most note systems die the same death: you capture enthusiastically for three weeks, the inbox folder hits two hundred items, and opening the app starts to feel like opening unread email. The notes aren't wrong — they're just inert. Nothing connects, nothing resurfaces, and the system quietly becomes a write-only archive.

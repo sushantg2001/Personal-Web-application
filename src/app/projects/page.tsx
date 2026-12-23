@@ -1,147 +1,103 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowUpRight, Star } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { getRepos } from "@/lib/github";
 import { formatDateISO } from "@/lib/blog";
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { Page } from "@/components/site/page";
 import { Section } from "@/components/site/section";
-import { buttonVariants } from "@/components/ui/button";
 
 export const metadata: Metadata = {
-  title: "projects",
-  description: "Ongoing development — curated projects and what's moving on GitHub.",
+  title: "Projects",
+  description: "What I'm building, and what moved on GitHub.",
 };
 
 export default async function ProjectsPage() {
   const repos = await getRepos();
 
   return (
-    <main className="mx-auto max-w-4xl px-6 py-16 md:px-8">
-      <header>
-        <p className="label mb-4">
-          <span className="idx">02/</span> Projects
-        </p>
-        <h1 className="font-serif text-[34px] font-normal leading-tight">
-          Ongoing development
-          <span className="text-primary">.</span>
-        </h1>
-        <p className="mt-3 max-w-[56ch] text-muted-foreground">
-          Things I&apos;m actively building and maintaining. The GitHub list below is
-          generated from what actually moved recently — no showcase archaeology.
-        </p>
-      </header>
-
-      <Section title="Featured" index="a">
-        <div className="grid gap-4 sm:grid-cols-2">
-          {siteConfig.projects.map((project) => {
-            const inner = (
-              <Card className="h-full p-[22px] transition-colors hover:border-primary">
-                <CardHeader className="p-0">
-                  <CardTitle className="flex items-center justify-between font-serif text-[19px] font-normal">
+    <Page
+      title="Projects"
+      intro="What I'm building. The GitHub list below is read from what actually moved recently."
+    >
+      <Section title="Featured">
+        <ul className="m-0 list-none p-0">
+          {siteConfig.projects.map((project) => (
+            <li key={project.name} className="flex flex-wrap gap-x-6 gap-y-1.5 border-t py-4 last:border-b">
+              <span className="min-w-0 shrink grow basis-[340px]">
+                {project.href ? (
+                  <a
+                    href={project.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[19px] font-medium leading-[1.35] hover:text-primary"
+                  >
                     {project.name}
-                    {project.href && (
-                      <ArrowUpRight className="size-4 text-muted-foreground" />
-                    )}
-                  </CardTitle>
-                  <CardDescription className="leading-relaxed">
-                    {project.description}
-                  </CardDescription>
-                  <div className="flex flex-wrap gap-2 pt-3">
-                    {project.tags.map((tag) => (
-                      <Badge key={tag} variant="secondary">
-                        {tag}
-                      </Badge>
-                    ))}
-                    {project.highlight && <Badge>{project.highlight}</Badge>}
-                  </div>
-                </CardHeader>
-              </Card>
-            );
-            return project.href ? (
-              <Link
-                key={project.name}
-                href={project.href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {inner}
-              </Link>
-            ) : (
-              <div key={project.name}>{inner}</div>
-            );
-          })}
-        </div>
+                  </a>
+                ) : (
+                  <span className="text-[19px] font-medium leading-[1.35]">{project.name}</span>
+                )}
+                <span className="mt-[3px] block text-[15px] leading-[1.55] text-muted-foreground">
+                  {project.description}
+                </span>
+              </span>
+              <span className="flex min-w-0 shrink grow basis-[220px] items-center gap-[9px] self-start pt-1 font-mono text-[13px] text-muted-foreground">
+                {project.highlight && (
+                  <>
+                    <span aria-hidden="true" className="inline-block size-[7px] shrink-0 rounded-full bg-primary" />
+                    {project.highlight} ·
+                  </>
+                )}
+                {project.tags.join(" · ")}
+              </span>
+            </li>
+          ))}
+        </ul>
       </Section>
 
-      <Section
-        title="Recently pushed on GitHub"
-        index="b"
-        link={{ label: "full profile", href: siteConfig.github.url }}
-        className="pb-24"
-      >
+      <Section title="Recently pushed on GitHub" link={{ label: "Full profile", href: siteConfig.github.url }}>
         {repos.length === 0 ? (
-          <div className="border-t py-8">
-            <p className="text-muted-foreground">
-              GitHub wasn&apos;t reachable when this page was built.
-            </p>
-            <Link
-              href={siteConfig.github.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={buttonVariants({ variant: "mono" })}
-              style={{ marginTop: "1rem", display: "inline-flex" }}
-            >
-              github/{siteConfig.github.username}
-              <ArrowUpRight />
-            </Link>
-          </div>
+          <p className="border-t py-4 text-muted-foreground">
+            GitHub wasn&apos;t reachable when this page was built. The{" "}
+            <a href={siteConfig.github.url} className="link text-foreground" target="_blank" rel="noopener noreferrer">
+              profile
+            </a>{" "}
+            has everything.
+          </p>
         ) : (
-          <div className="flex flex-col">
+          <ul className="m-0 list-none p-0">
             {repos.map((repo) => (
-              <Link
-                key={repo.name}
-                href={repo.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group grid gap-2 border-t py-5 last:border-b sm:grid-cols-[120px_1fr]"
-              >
+              <li key={repo.name} className="flex flex-wrap gap-x-6 gap-y-1.5 border-t py-4 last:border-b">
                 <time
                   dateTime={repo.pushedAt}
-                  className="pt-0.5 font-mono text-[12.5px] text-muted-foreground"
+                  className="shrink-0 grow-0 basis-[110px] pt-[3px] font-mono text-[13px] text-muted-foreground"
                 >
                   {formatDateISO(repo.pushedAt)}
                 </time>
-                <div>
-                  <span className="font-mono text-[15px] transition-colors group-hover:text-primary">
+                <span className="flex min-w-0 shrink grow basis-[340px] flex-col gap-[3px]">
+                  <a
+                    href={repo.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono text-[15px] hover:text-primary"
+                  >
                     {repo.name}
-                    <ArrowUpRight className="ml-1 inline size-3.5 text-muted-foreground" />
-                  </span>
+                  </a>
                   {repo.description && (
-                    <p className="mt-1 text-[14.5px] text-muted-foreground">
-                      {repo.description}
-                    </p>
+                    <span className="text-[15px] leading-[1.55] text-muted-foreground">{repo.description}</span>
                   )}
-                  <div className="mt-2 flex items-center gap-2">
-                    {repo.language && (
-                      <Badge variant="secondary">{repo.language.toLowerCase()}</Badge>
-                    )}
-                    {repo.stars > 0 && (
-                      <span className="inline-flex items-center gap-1 font-mono text-[11.5px] text-muted-foreground">
-                        <Star className="size-3" /> {repo.stars}
-                      </span>
-                    )}
-                  </div>
-                </div>
-              </Link>
+                </span>
+                <span className="min-w-0 shrink grow basis-[200px] pt-[3px] font-mono text-[13px] text-muted-foreground">
+                  {[repo.language?.toLowerCase(), repo.stars > 0 && `${repo.stars} star${repo.stars === 1 ? "" : "s"}`]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </span>
+              </li>
             ))}
-          </div>
+          </ul>
         )}
-        <p className="mt-6 font-mono text-[11.5px] text-muted-foreground">
-          snapshot taken at build time · deploys refresh it
+        <p className="mt-4 font-mono text-[13px] text-muted-foreground">
+          Read from GitHub when this page was built.
         </p>
       </Section>
-    </main>
+    </Page>
   );
 }

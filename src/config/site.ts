@@ -48,20 +48,27 @@ export const siteConfig = {
   name: "Sushant Gupta",
   domain: "sushantgupta.cloud",
   url: "https://sushantgupta.cloud",
-  title: "Sushant Gupta — field notes",
+  title: "Sushant Gupta",
   description:
-    "Builder of small, durable systems. Field notes on working with Claude, self-hosting, and notes that compound.",
-  tagline: "field notes",
-  headline: "Builder of small, durable systems",
+    "I learn how systems work, then build them properly. Software engineer at Barco in New Delhi, working toward AI infrastructure and MLOps.",
+  /** The brand line. It opens the homepage and nothing else repeats it. */
+  headline: "I learn how systems work, then build them properly.",
   location: "New Delhi",
-  intro:
-    "I build for the web and obsess over the infrastructure underneath it — and I write down what I learn about working with Claude, self-hosting, and keeping notes that compound.",
+
+  /** Proof of doing it well. One result per row, never a headcount. */
+  barco: {
+    url: "https://www.barco.com",
+    facts: [
+      { label: "Build times", value: "From 24 hours to 4." },
+      { label: "Infrastructure move", value: "Done without downtime." },
+      { label: "Observability", value: "Real-time, built from scratch." },
+    ],
+  },
 
   nav: [
-    { label: "writing", href: "/blog" },
-    { label: "projects", href: "/projects" },
-    { label: "videos", href: "/videos" },
-    { label: "now", href: "/now" },
+    { label: "Ledger", href: "/ledger" },
+    { label: "Writing", href: "/blog" },
+    { label: "About", href: "/about" },
   ] as NavItem[],
 
   github: {
@@ -103,14 +110,15 @@ export const siteConfig = {
     ],
   },
 
+  /** Footer links, in this order. Hidden ones stay out until they're live. */
   socials: [
-    { label: "github", href: "https://github.com/sushantg2001", icon: GithubIcon },
-    { label: "mail", href: "mailto:sushantg2001@gmail.com", icon: Mail },
-    { label: "rss", href: "/rss.xml", icon: Globe },
-    { label: "linkedin", href: "https://linkedin.com/in/sushantg2001", icon: LinkedinIcon, hidden: true },
-    { label: "peerlist", href: "https://peerlist.io/sushantg2001", icon: Globe, hidden: true },
-    { label: "youtube", href: "https://youtube.com/@sushantg2001", icon: YoutubeIcon, hidden: true },
-    { label: "terminal", href: "/terminal", icon: Terminal },
+    { label: "GitHub", href: "https://github.com/sushantg2001", icon: GithubIcon },
+    { label: "LinkedIn", href: "https://linkedin.com/in/sushantg2001", icon: LinkedinIcon, hidden: true },
+    { label: "Email", href: "mailto:sushantg2001@gmail.com", icon: Mail },
+    { label: "RSS", href: "/rss.xml", icon: Globe },
+    { label: "Peerlist", href: "https://peerlist.io/sushantg2001", icon: Globe, hidden: true },
+    { label: "YouTube", href: "https://youtube.com/@sushantg2001", icon: YoutubeIcon, hidden: true },
+    { label: "Terminal", href: "/terminal", icon: Terminal },
   ] satisfies SocialLink[],
 
   focusAreas: [

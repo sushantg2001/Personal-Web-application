@@ -13,8 +13,12 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-        serif: ["var(--font-serif)", "Georgia", "serif"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
+      },
+      // Quiet Ledger layout widths
+      maxWidth: {
+        container: "1000px",
+        statement: "760px",
       },
       colors: {
         border: "oklch(var(--border) / <alpha-value>)",
@@ -22,7 +26,6 @@ const config: Config = {
         ring: "oklch(var(--ring) / <alpha-value>)",
         background: "oklch(var(--background) / <alpha-value>)",
         foreground: "oklch(var(--foreground) / <alpha-value>)",
-        amber: "oklch(var(--amber) / <alpha-value>)",
         primary: {
           DEFAULT: "oklch(var(--primary) / <alpha-value>)",
           foreground: "oklch(var(--primary-foreground) / <alpha-value>)",
@@ -52,7 +55,7 @@ const config: Config = {
           foreground: "oklch(var(--card-foreground) / <alpha-value>)",
         },
       },
-      // "Field Notes" is sharp everywhere — 2px on all radius steps
+      // "Quiet Ledger" is square everywhere — every radius step is var(--radius) = 0
       borderRadius: {
         lg: "var(--radius)",
         md: "var(--radius)",
@@ -61,15 +64,16 @@ const config: Config = {
       typography: {
         DEFAULT: {
           css: {
+            // copper means built or running, so prose keeps it for links only
             "--tw-prose-body": "oklch(var(--foreground) / 0.92)",
             "--tw-prose-headings": "oklch(var(--foreground))",
             "--tw-prose-links": "oklch(var(--foreground))",
             "--tw-prose-bold": "oklch(var(--foreground))",
             "--tw-prose-counters": "oklch(var(--muted-foreground))",
-            "--tw-prose-bullets": "oklch(var(--primary))",
+            "--tw-prose-bullets": "oklch(var(--muted-foreground))",
             "--tw-prose-hr": "oklch(var(--border))",
             "--tw-prose-quotes": "oklch(var(--muted-foreground))",
-            "--tw-prose-quote-borders": "oklch(var(--primary))",
+            "--tw-prose-quote-borders": "oklch(var(--border))",
             "--tw-prose-captions": "oklch(var(--muted-foreground))",
             "--tw-prose-code": "oklch(var(--foreground))",
             "--tw-prose-pre-code": "oklch(var(--foreground) / 0.92)",
@@ -82,10 +86,10 @@ const config: Config = {
             "--tw-prose-invert-links": "oklch(var(--foreground))",
             "--tw-prose-invert-bold": "oklch(var(--foreground))",
             "--tw-prose-invert-counters": "oklch(var(--muted-foreground))",
-            "--tw-prose-invert-bullets": "oklch(var(--primary))",
+            "--tw-prose-invert-bullets": "oklch(var(--muted-foreground))",
             "--tw-prose-invert-hr": "oklch(var(--border))",
             "--tw-prose-invert-quotes": "oklch(var(--muted-foreground))",
-            "--tw-prose-invert-quote-borders": "oklch(var(--primary))",
+            "--tw-prose-invert-quote-borders": "oklch(var(--border))",
             "--tw-prose-invert-captions": "oklch(var(--muted-foreground))",
             "--tw-prose-invert-code": "oklch(var(--foreground))",
             "--tw-prose-invert-pre-code": "oklch(var(--foreground) / 0.92)",
@@ -96,14 +100,13 @@ const config: Config = {
             fontSize: "1.0625rem",
             lineHeight: "1.75",
             "h1, h2": {
-              fontFamily: "var(--font-serif), Georgia, serif",
-              fontWeight: "400",
-              lineHeight: "1.25",
+              fontWeight: "500",
+              lineHeight: "1.2",
+              letterSpacing: "-0.015em",
             },
-            h2: { fontSize: "1.625rem" },
+            h2: { fontSize: "1.75rem" },
             "h3, h4": {
-              fontFamily: "var(--font-sans), system-ui, sans-serif",
-              fontWeight: "600",
+              fontWeight: "500",
             },
             h3: { fontSize: "1.1875rem" },
             "h2 a, h3 a, h4 a": {
@@ -115,11 +118,12 @@ const config: Config = {
               fontWeight: "inherit",
               textDecorationThickness: "1.5px",
               textDecorationColor: "oklch(var(--primary))",
-              textUnderlineOffset: "3px",
+              textUnderlineOffset: "4px",
               "&:hover": { color: "oklch(var(--primary))" },
             },
             "code:not(pre code)": {
-              background: "oklch(var(--primary) / 0.08)",
+              background: "oklch(var(--card))",
+              border: "1px solid oklch(var(--border))",
               borderRadius: "var(--radius)",
               padding: "0.15em 0.35em",
               fontWeight: "400",
@@ -134,10 +138,12 @@ const config: Config = {
               lineHeight: "1.7",
             },
             blockquote: {
-              fontStyle: "italic",
+              fontStyle: "normal",
               fontWeight: "400",
-              borderLeftWidth: "2px",
+              borderLeftWidth: "1px",
             },
+            "blockquote p:first-of-type::before": { content: "none" },
+            "blockquote p:last-of-type::after": { content: "none" },
           },
         },
       },

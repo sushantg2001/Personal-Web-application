@@ -13,19 +13,28 @@
   font-style: italic;
 }
 
+/* Copper means built or running, so code keeps to ink, fog and two quiet hues. */
 .hljs-keyword,
 .hljs-selector-tag,
 .hljs-doctag,
 .hljs-section,
 .hljs-meta {
-  color: oklch(var(--primary));
+  color: oklch(var(--foreground));
+  font-weight: 600;
 }
 
 .hljs-string,
 .hljs-regexp,
 .hljs-addition,
 .hljs-attribute {
-  color: oklch(var(--amber));
+  color: hsl(150 30% 32%);
+}
+
+.dark .hljs-string,
+.dark .hljs-regexp,
+.dark .hljs-addition,
+.dark .hljs-attribute {
+  color: hsl(150 30% 68%);
 }
 
 .hljs-number,
@@ -76,6 +85,6 @@
 
 /* GFM task lists */
 .prose input[type="checkbox"] {
-  accent-color: oklch(var(--primary));
+  accent-color: oklch(var(--foreground));
   margin-right: 0.5rem;
 }

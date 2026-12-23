@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
-import { Button } from "@/components/ui/button";
 
+// Stone is the default; Slate follows the system setting or this toggle.
 export function ThemeToggle() {
   const [mounted, setMounted] = useState(false);
   const [dark, setDark] = useState(false);
@@ -21,9 +21,18 @@ export function ThemeToggle() {
   };
 
   return (
-    <Button variant="ghost" size="icon" onClick={toggle} aria-label="Toggle theme">
-      {/* render both to avoid hydration mismatch; swap via CSS after mount */}
-      {mounted ? (dark ? <Sun /> : <Moon />) : <Moon className="opacity-0" />}
-    </Button>
+    <button
+      type="button"
+      onClick={toggle}
+      aria-label={dark ? "Use the light theme" : "Use the dark theme"}
+      className="inline-flex size-8 items-center justify-center self-center text-muted-foreground transition-colors hover:text-foreground"
+    >
+      {/* render a placeholder until mounted to avoid a hydration mismatch */}
+      {mounted ? (
+        dark ? <Sun className="size-4" /> : <Moon className="size-4" />
+      ) : (
+        <Moon className="size-4 opacity-0" />
+      )}
+    </button>
   );
 }

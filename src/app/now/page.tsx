@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
+import { Page } from "@/components/site/page";
 
 export const metadata: Metadata = {
-  title: "now",
+  title: "Now",
   description: "What I'm focused on right now.",
 };
 
@@ -10,47 +11,35 @@ export default function NowPage() {
   const { updated, items } = siteConfig.now;
 
   return (
-    <main className="mx-auto max-w-2xl px-6 py-16">
-      <header className="mb-4">
-        <p className="label mb-4">
-          <span className="idx">04/</span> Now
-        </p>
-        <h1 className="font-serif text-[34px] font-normal leading-tight">
-          What has my attention
-          <span className="text-primary">.</span>
-        </h1>
-        <p className="mt-3 font-mono text-[12.5px] text-muted-foreground">
-          updated {updated}
-        </p>
-      </header>
-
-      <div className="mt-8 flex flex-col">
+    <Page
+      title="Now"
+      intro={
+        <>
+          What has my attention. Updated <span className="font-mono text-[15px]">{updated}</span>.
+        </>
+      }
+    >
+      <ul className="m-0 max-w-statement list-none p-0">
         {items.map((item) => (
-          <div key={item.title} className="border-t py-6 last:border-b">
-            <h2 className="font-serif text-[21px] font-normal leading-snug">
-              {item.title}
-            </h2>
-            <p className="mt-2 leading-relaxed text-muted-foreground">
-              {item.description}
-            </p>
-          </div>
+          <li key={item.title} className="flex flex-col gap-1 border-t py-4 last:border-b">
+            <h2 className="text-[19px] font-medium leading-[1.35]">{item.title}</h2>
+            <p className="text-[15px] leading-[1.55] text-muted-foreground">{item.description}</p>
+          </li>
         ))}
-      </div>
+      </ul>
 
-      <p className="mt-10 max-w-[52ch] text-sm text-muted-foreground">
+      <p className="max-w-statement text-[15px] text-muted-foreground">
         This is a{" "}
         <a
           href="https://nownownow.com/about"
           target="_blank"
           rel="noopener noreferrer"
-          className="underline decoration-primary decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-primary"
+          className="link text-foreground"
         >
           now page
         </a>
-        {" "}— a public answer to &ldquo;what are you up to these days?&rdquo; It
-        changes
-        when life does.
+        , a public answer to &ldquo;what are you up to these days?&rdquo; It changes when life does.
       </p>
-    </main>
+    </Page>
   );
 }

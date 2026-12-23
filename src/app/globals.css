@@ -2,58 +2,59 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ── Design tokens — "Field Notes" ─────────────────────────────────
-   Warm paper + ink, moss accent, sharp 2px radii. Pulled from the
-   claude.ai/design project (styles.css) 2026-07-07. Values are OKLCH
-   component triplets consumed as oklch(var(--x) / <alpha>) via
-   tailwind.config.ts, keeping shadcn-compatible slot names. */
+/* ── Design tokens — "Quiet Ledger" ────────────────────────────────
+   Stone by day, Slate by night, one copper accent that only means
+   built or running, square everywhere. Ported from the Quiet Ledger
+   design system artifact on 2026-12-05. Values are OKLCH component
+   triplets consumed as oklch(var(--x) / <alpha>) via tailwind.config.ts,
+   keeping shadcn-compatible slot names. */
 
 @layer base {
   :root {
-    --background: 96.6% 0.012 85;      /* warm paper */
-    --foreground: 24.5% 0.02 80;       /* ink */
-    --card: 98.6% 0.007 85;            /* surface */
-    --card-foreground: 24.5% 0.02 80;
-    --popover: 98.6% 0.007 85;
-    --popover-foreground: 24.5% 0.02 80;
-    --primary: 50% 0.1 145;            /* moss */
-    --primary-foreground: 97% 0.01 85; /* on-accent */
-    --secondary: 98.6% 0.007 85;
-    --secondary-foreground: 24.5% 0.02 80;
-    --muted: 98.6% 0.007 85;
-    --muted-foreground: 48% 0.02 80;
-    --accent: 93.5% 0.03 145;          /* solid moss wash */
-    --accent-foreground: 24.5% 0.02 80;
+    --background: 95.8% 0.007 97.4;          /* bg, stone */
+    --foreground: 22.8% 0.004 164.7;         /* ink */
+    --card: 98.2% 0.004 91.4;                /* surface */
+    --card-foreground: 22.8% 0.004 164.7;
+    --popover: 98.2% 0.004 91.4;
+    --popover-foreground: 22.8% 0.004 164.7;
+    --primary: 52.2% 0.121 44.7;             /* copper */
+    --primary-foreground: 95.8% 0.007 97.4;  /* text on copper = bg */
+    --secondary: 98.2% 0.004 91.4;
+    --secondary-foreground: 22.8% 0.004 164.7;
+    --muted: 98.2% 0.004 91.4;
+    --muted-foreground: 48.1% 0.007 153.6;   /* fog */
+    --accent: 98.2% 0.004 91.4;
+    --accent-foreground: 22.8% 0.004 164.7;
     --destructive: 55% 0.19 25;
     --destructive-foreground: 97% 0.01 85;
-    --border: 85% 0.015 85;            /* hairline: ink @ .16 over paper */
-    --input: 85% 0.015 85;
-    --ring: 50% 0.1 145;
-    --amber: 58% 0.1 70;               /* support color, sparingly */
-    --radius: 2px;
+    --border: 87.2% 0.01 100;                /* rule */
+    --input: 87.2% 0.01 100;
+    --ring: 52.2% 0.121 44.7;
+    --selection: 0.12;                       /* copper-wash alpha */
+    --radius: 0px;
   }
 
   .dark {
-    --background: 20.5% 0.015 150;     /* deep green-tinted charcoal */
-    --foreground: 93% 0.012 95;
-    --card: 23.5% 0.015 150;
-    --card-foreground: 93% 0.012 95;
-    --popover: 23.5% 0.015 150;
-    --popover-foreground: 93% 0.012 95;
-    --primary: 74% 0.11 150;
-    --primary-foreground: 20.5% 0.015 150;
-    --secondary: 23.5% 0.015 150;
-    --secondary-foreground: 93% 0.012 95;
-    --muted: 23.5% 0.015 150;
-    --muted-foreground: 69% 0.018 110;
-    --accent: 26% 0.03 150;
-    --accent-foreground: 93% 0.012 95;
+    --background: 19.8% 0.004 164.6;         /* bg, slate */
+    --foreground: 92.4% 0.007 97.4;
+    --card: 23.6% 0.005 174;
+    --card-foreground: 92.4% 0.007 97.4;
+    --popover: 23.6% 0.005 174;
+    --popover-foreground: 92.4% 0.007 97.4;
+    --primary: 75.1% 0.108 50.9;
+    --primary-foreground: 19.8% 0.004 164.6;
+    --secondary: 23.6% 0.005 174;
+    --secondary-foreground: 92.4% 0.007 97.4;
+    --muted: 23.6% 0.005 174;
+    --muted-foreground: 71.4% 0.008 139.4;
+    --accent: 23.6% 0.005 174;
+    --accent-foreground: 92.4% 0.007 97.4;
     --destructive: 60% 0.17 25;
     --destructive-foreground: 97% 0.01 85;
-    --border: 31.5% 0.015 130;
-    --input: 31.5% 0.015 130;
-    --ring: 74% 0.11 150;
-    --amber: 78% 0.1 75;
+    --border: 30.5% 0.007 164.6;
+    --input: 30.5% 0.007 164.6;
+    --ring: 75.1% 0.108 50.9;
+    --selection: 0.16;
   }
 
   * {
@@ -66,24 +67,37 @@
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  a {
+    transition: color 150ms cubic-bezier(.2, 0, 0, 1);
+  }
+
+  :focus-visible {
+    outline: 2px solid oklch(var(--ring));
+    outline-offset: 3px;
   }
 
   ::selection {
-    background: oklch(var(--primary) / 0.15);
+    background: oklch(var(--primary) / var(--selection));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    a { transition: none; }
   }
 }
 
 @layer components {
-  /* mono uppercase section label with moss index — .label / .idx in the DS */
+  /* Section label: one upper-case mono word in fog, never numbered. */
   .label {
-    @apply font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground;
+    @apply m-0 font-mono text-[12px] font-medium uppercase leading-[1.4] tracking-[0.1em] text-muted-foreground;
   }
-  .label .idx {
-    @apply text-primary;
-  }
-  .rule-dotted {
-    border: 0;
-    border-top: 1px dotted oklch(var(--foreground) / 0.55);
+  /* Text link: ink with a copper underline, copper on hover. */
+  .link {
+    @apply underline decoration-primary decoration-[1.5px] underline-offset-4 hover:text-primary;
   }
 }
 
@@ -98,19 +112,4 @@
   --green: #4ade80;
   --amber: #fbbf24;
   --red: #f87171;
-}
-
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50%      { opacity: 0; }
-}
-
-@keyframes fade-in {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-.fade-in {
-  opacity: 0;
-  animation: fade-in 0.4s ease forwards;
 }
